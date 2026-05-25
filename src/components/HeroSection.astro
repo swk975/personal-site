@@ -1,0 +1,78 @@
+---
+import { site } from '../config';
+---
+
+<section class="relative min-h-screen flex items-end bg-black overflow-hidden">
+  <!-- Full-screen background video -->
+  <video
+    autoplay
+    loop
+    muted
+    playsinline
+    class="absolute inset-0 w-full h-full object-cover z-0"
+  >
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_094145_4a271a6c-3869-4f1c-8aa7-aeb0cb227994.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Bottom blur overlay (no gradient darkening, only blur fading from bottom) -->
+  <div
+    class="absolute inset-0 z-[1] pointer-events-none backdrop-blur-xl"
+    style="-webkit-mask-image: linear-gradient(to top, black 0%, transparent 45%); mask-image: linear-gradient(to top, black 0%, transparent 45%);"
+  ></div>
+
+  <div class="relative z-10 pointer-events-none w-full max-w-[90%] sm:max-w-md lg:max-w-2xl px-6 md:px-10 pb-10 md:pb-16 pt-32">
+    <p
+      class="opacity-0 animate-fade-up text-sm uppercase tracking-widest text-primary mb-4"
+      style="animation-delay: 0.1s;"
+    >
+      AI Workflow Designer
+    </p>
+
+    <h1
+      class="opacity-0 animate-fade-up text-[clamp(3rem,8vw,6rem)] font-bold leading-[1.05] tracking-[-0.05em] text-foreground mb-2 md:mb-4 uppercase"
+      style="animation-delay: 0.2s;"
+    >
+      {site.name}<span class="text-primary"> AI</span>
+    </h1>
+
+    <p
+      class="opacity-0 animate-fade-up text-[clamp(1.125rem,2.5vw,1.875rem)] text-foreground/80 font-light mb-3 md:mb-6"
+      style="animation-delay: 0.4s;"
+    >
+      {site.tagline}
+    </p>
+
+    <p
+      class="opacity-0 animate-fade-up text-[clamp(0.875rem,1.5vw,1.25rem)] text-muted-foreground font-light mb-4 md:mb-8"
+      style="animation-delay: 0.55s;"
+    >
+      已为心理、法律、影视、知识付费等行业落地 AI 工作流。先跑通，再交付——每一个案例都经得起验证。
+    </p>
+
+    <div
+      class="opacity-0 animate-fade-up flex flex-wrap gap-3 font-bold"
+      style="animation-delay: 0.7s;"
+    >
+      <a
+        href="/work"
+        class="pointer-events-auto bg-primary text-primary-foreground px-6 py-3 md:px-8 md:py-4 text-sm rounded-sm cursor-pointer hover:brightness-110 transition-all active:scale-[0.97]"
+      >
+        看案例
+      </a>
+      <a
+        href="/contact"
+        class="pointer-events-auto bg-white text-background px-6 py-3 md:px-8 md:py-4 text-sm rounded-sm cursor-pointer hover:brightness-90 transition-all active:scale-[0.97]"
+      >
+        聊聊需求
+      </a>
+    </div>
+
+    <p
+      class="opacity-0 animate-fade-up text-muted-foreground/60 text-xs font-light mt-4 md:mt-6"
+      style="animation-delay: 0.85s;"
+    >
+      已落地 10+ 定制自动化工作流 · 覆盖视频、内容、运营等场景
+    </p>
+  </div>
+</section>
+

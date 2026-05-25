@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+
+const timeline = [
+  { year: '2024', title: '开始独立创业', body: '专注 AI 工作流定制服务' },
+  { year: '2023', title: '在 XX 公司任 XX', body: '负责 XX 业务，积累了 XX 经验' },
+  { year: '更早', title: '更早的经历占位', body: '简单一两句话即可' },
+];
+
+const principles = [
+  {
+    title: '从场景出发，不堆模型',
+    body: '工作流的价值在解决具体问题。先把业务流程拆清楚，再选最合适的工具组合。',
+  },
+  {
+    title: '量化效果，不讲玄学',
+    body: '每个交付都附带可量化的指标：节省时间、提升转化、减少错误。',
+  },
+  {
+    title: '可维护优先于炫技',
+    body: '客户能自己接手才是真正交付。文档、培训、应急方案都是项目的一部分。',
+  },
+];
+---
+
+<Base title="关于" description="一名 AI 工作流定制师的工作方式与经历">
+  <section class="mx-auto max-w-3xl px-6 pt-28 pb-12 sm:pt-36">
+    <p class="text-primary text-sm uppercase tracking-widest mb-4">About</p>
+    <h1 class="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">关于我</h1>
+    <p class="text-lg leading-relaxed text-muted-foreground">
+      这里放一段 200 字左右的自我介绍。讲清楚：你是谁、做过什么、现在在做什么、为什么做这件事。
+      不需要一上来就讲技术，先让人感觉到你是个具体的人。
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-12">
+    <h2 class="mb-8 text-2xl font-bold tracking-tight text-foreground">经历</h2>
+    <ol class="space-y-6 border-l-2 border-border pl-6">
+      {timeline.map((item) => (
+        <li class="relative">
+          <span class="absolute -left-[31px] top-2 h-3 w-3 rounded-full bg-primary" />
+          <div class="text-sm text-muted-foreground">{item.year}</div>
+          <div class="mt-1 font-semibold text-foreground">{item.title}</div>
+          <p class="mt-1 text-muted-foreground">{item.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 pb-20">
+    <h2 class="mb-8 text-2xl font-bold tracking-tight text-foreground">工作方式</h2>
+    <div class="grid gap-6 sm:grid-cols-3">
+      {principles.map((p) => (
+        <div class="rounded-xl border border-border bg-secondary p-5">
+          <h3 class="mb-2 font-semibold text-foreground">{p.title}</h3>
+          <p class="text-sm text-muted-foreground">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

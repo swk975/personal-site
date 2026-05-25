@@ -1,0 +1,123 @@
+---
+const timeline = [
+  { year: '2024', title: '开启数字游民生活', body: '陆续为心理、法律、影视、知识付费等行业落地提示词体系与自动化工作流' },
+  { year: '2023', title: 'AI 落地实践', body: '给自己负责的项目结合 AI 落地，验证了 AI 辅助业务的可行性，开始思考如何帮助更多企业' },
+  { year: '更早', title: '全域运营', body: '深耕运营领域，理解业务全链路，这是后来做 AI 落地的底层能力' },
+];
+
+const principles = [
+  {
+    title: '先跑通，再宣传',
+    body: '展示的每一个案例，都是我自己先跑成功的。没有纸面方案，只有验证过的结果。',
+  },
+  {
+    title: '开诚布公',
+    body: '合作前会把可行性、风险和机遇摊开来谈。能做的做，不能做的不接。',
+  },
+  {
+    title: '真正提效',
+    body: '交付标准不是"做完了"，而是"用起来了"。落不到业务里的方案，不算交付。',
+  },
+];
+---
+
+<section class="relative py-24 md:py-32 px-8 md:px-16 lg:px-24">
+  <div class="mx-auto max-w-5xl">
+    <p class="text-primary text-sm uppercase tracking-widest mb-4">About</p>
+    <h2 class="text-3xl md:text-5xl font-bold text-foreground mb-8 tracking-tight">关于我</h2>
+
+    <div class="max-w-3xl mb-16">
+      <p class="text-lg md:text-xl text-muted-foreground font-light leading-relaxed mb-6">
+        我是子布，全域运营出身。2023 年给自己负责的项目结合 AI 落地后，就在想——我能不能帮助更多的企业做好 AI 辅助的事情。
+      </p>
+      <p class="text-lg md:text-xl text-muted-foreground font-light leading-relaxed mb-6">
+        于是在 2024 年开始了数字游民的生活，陆续为心理、法律、影视、知识付费等行业内公司落地了各类提示词体系以及工作流。
+      </p>
+      <p class="text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
+        我希望交付之后，是真的能够帮助企业进行提效，而不是落在纸面。所以我展示的案例，一定是我先跑成功后才对外宣传；对合作项目的评估，一定是有可行性，并且将风险与机遇开诚布公的谈过，才会确定合作。
+      </p>
+    </div>
+
+    <!-- 宣讲/活动照片 -->
+    <div class="mb-16">
+      <h3 class="text-xl font-semibold text-foreground mb-8">线下分享</h3>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="overflow-hidden rounded-xl border border-border aspect-[4/3] bg-secondary">
+          <img src="/images/清华长三角研究院宣讲1.jpg" alt="清华长三角研究院宣讲" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-xl border border-border aspect-[4/3] bg-secondary">
+          <img src="/images/清华长三角研究院宣讲2.jpg" alt="清华长三角研究院宣讲" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-xl border border-border aspect-[4/3] bg-secondary">
+          <img src="/images/青岛联合社区宣讲.jpg" alt="青岛联合社区宣讲" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-xl border border-border aspect-[4/3] bg-secondary">
+          <img src="/images/青岛联合自媒体协会宣讲.jpg" alt="青岛联合自媒体协会宣讲" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-xl border border-border aspect-[4/3] bg-secondary">
+          <img src="/images/青岛项目推介会.jpg" alt="青岛项目推介会" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 社交媒体 -->
+    <div class="mb-16">
+      <h3 class="text-xl font-semibold text-foreground mb-8">社交媒体</h3>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="overflow-hidden rounded-xl border border-border bg-secondary">
+          <img src="/images/小红书主页.jpg" alt="小红书主页" class="w-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-xl border border-border bg-secondary">
+          <img src="/images/抖音主页.jpg" alt="抖音主页" class="w-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 媒体报道 -->
+    <div class="mb-16">
+      <h3 class="text-xl font-semibold text-foreground mb-8">媒体</h3>
+      <a
+        href="https://mp.weixin.qq.com/s/xp1PJo1TrrHcBZ4mXxmuhQ"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block rounded-xl border border-border bg-secondary p-6 hover:border-primary/50 transition-colors group"
+      >
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-semibold text-foreground group-hover:text-primary transition-colors">公众号专访文章</p>
+            <p class="mt-1 text-sm text-muted-foreground">微信公众号 · 点击查看原文 →</p>
+          </div>
+          <svg class="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <div class="mb-16">
+      <h3 class="text-xl font-semibold text-foreground mb-8">经历</h3>
+      <ol class="space-y-8 border-l-2 border-border pl-8">
+        {timeline.map((item) => (
+          <li class="relative">
+            <span class="absolute -left-[41px] top-2 h-3 w-3 rounded-full bg-primary" />
+            <div class="text-sm text-muted-foreground">{item.year}</div>
+            <div class="mt-1 text-lg font-semibold text-foreground">{item.title}</div>
+            <p class="mt-1 text-muted-foreground">{item.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div>
+      <h3 class="text-xl font-semibold text-foreground mb-8">工作方式</h3>
+      <div class="grid gap-6 sm:grid-cols-3">
+        {principles.map((p) => (
+          <div class="rounded-xl border border-border bg-secondary p-6">
+            <h4 class="mb-3 font-semibold text-foreground">{p.title}</h4>
+            <p class="text-sm text-muted-foreground leading-relaxed">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

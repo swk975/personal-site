@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', ({ data }) => data.published);
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, client, industry, summary, videoUrl, tags, metrics } = entry.data;
+---
+
+<Base title={title} description={summary}>
+  <article class="mx-auto max-w-3xl px-6 pt-28 pb-20 sm:pt-36">
+    <a href="/work" class="mb-8 inline-block text-sm text-muted-foreground hover:text-primary transition-colors">
+      ← 返回案例
+    </a>
+
+    <header class="mb-10">
+      <div class="mb-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        <span>{industry}</span>
+        <span>·</span>
+        <span>{client}</span>
+      </div>
+      <h1 class="mb-4 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+        {title}
+      </h1>
+      <p class="text-lg text-muted-foreground">{summary}</p>
+      {tags.length > 0 && (
+        <div class="mt-6 flex flex-wrap gap-2">
+          {tags.map((t) => (
+            <span class="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{t}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {videoUrl && (
+      <div class="mb-10 aspect-video overflow-hidden rounded-xl border border-border bg-hero-bg">
+        <iframe
+          src={videoUrl}
+          class="h-full w-full"
+          frameborder="0"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        />
+      </div>
+    )}
+
+    {metrics.length > 0 && (
+      <div class="mb-10 grid gap-4 rounded-xl border border-border bg-secondary p-6 sm:grid-cols-3">
+        {metrics.map((m) => (
+          <div>
+            <div class="text-2xl font-bold text-primary">{m.value}</div>
+            <div class="mt-1 text-sm text-muted-foreground">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    <div class="prose-dark">
+      <Content />
+    </div>
+  </article>
+</Base>

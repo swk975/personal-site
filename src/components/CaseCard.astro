@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { title, client, industry, summary, thumbnail, tags } = entry.data;
+---
+
+<a
+  href={`/work/${entry.id}`}
+  class="group block overflow-hidden rounded-xl border border-border bg-secondary transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5"
+>
+  <div class="relative aspect-[16/10] overflow-hidden bg-hero-bg">
+    {thumbnail ? (
+      <img
+        src={thumbnail}
+        alt={title}
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center text-muted-foreground">
+        <span class="text-xs">封面待补</span>
+      </div>
+    )}
+    <div class="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/20">
+      <svg class="h-12 w-12 text-white opacity-80 drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="p-5">
+    <div class="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+      <span>{industry}</span>
+      <span>·</span>
+      <span>{client}</span>
+    </div>
+    <h3 class="mb-2 font-semibold text-foreground transition-colors group-hover:text-primary">
+      {title}
+    </h3>
+    <p class="line-clamp-2 text-sm text-muted-foreground">{summary}</p>
+    {tags.length > 0 && (
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        {tags.map((t) => (
+          <span class="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+            {t}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+</a>

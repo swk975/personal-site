@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+
+  --color-background: hsl(0 0% 10%);
+  --color-foreground: hsl(0 0% 96%);
+  --color-primary: hsl(210 100% 56%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(0 0% 18%);
+  --color-secondary-foreground: hsl(0 0% 96%);
+  --color-muted: hsl(0 0% 16%);
+  --color-muted-foreground: hsl(0 0% 60%);
+  --color-accent: hsl(210 100% 56%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-border: hsl(0 0% 20%);
+  --color-hero-bg: hsl(0 0% 8%);
+  --color-nav-button: hsl(0 0% 18%);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.prose-dark {
+  color: var(--color-muted-foreground);
+  line-height: 1.75;
+}
+.prose-dark h2 {
+  color: var(--color-foreground);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-dark h3 {
+  color: var(--color-foreground);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-dark p {
+  margin-bottom: 1rem;
+}
+.prose-dark ul, .prose-dark ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose-dark li {
+  margin-bottom: 0.25rem;
+}
+.prose-dark strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.prose-dark a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-dark code {
+  background: var(--color-muted);
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}

@@ -1,0 +1,16 @@
+---
+import { site } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-32 border-t border-border">
+  <div class="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-10 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+    <p>© {year} {site.name}</p>
+    <p>
+      想合作？
+      <a href="/contact" class="text-foreground underline-offset-4 hover:text-primary hover:underline">
+        来聊聊
+      </a>
+    </p>
+  </div>
+</footer>
