@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
-  site: 'https://your-site.pages.dev',
+  site: 'https://zibuai.xyz',
   integrations: [mdx()],
 
   vite: {
