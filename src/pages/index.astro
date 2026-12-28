@@ -3,6 +3,11 @@ import Base from '../layouts/Base.astro';
 import HeroSection from '../components/HeroSection.astro';
 import AboutSection from '../components/AboutSection.astro';
 import CaseCard from '../components/CaseCard.astro';
+const steps = [
+  ['拆任务，定积分', '每份交付都有验收标准。拆解任务的人也能得分。', 0],
+  ['把难点交给伙伴', '剪辑遇到电流声？拿出 30 分，请擅长音频的伙伴帮忙。', 1],
+  ['查看贡献明细', '人工验收后，分别记录拆解、执行和解难的积分。', 4],
+] as const;
 import { getCollection } from 'astro:content';
 
 const allWork = await getCollection('work', ({ data }) => data.published);
@@ -25,4 +30,91 @@ const featured = allWork.sort((a, b) => a.data.order - b.data.order).slice(0, 6)
       {featured.map((entry) => <CaseCard entry={entry} />)}
     </div>
   </section>
+<section id="tongxiang" aria-labelledby="tx-heading" class="mx-auto max-w-6xl px-6 md:px-10">
+  <div class="showcase">
+    <div class="intro">
+      <p class="text-primary text-sm uppercase tracking-widest mb-3">Interactive demo</p>
+      <h2 id="tx-heading" class="text-3xl md:text-4xl font-bold text-foreground tracking-tight">同向 · 协作积分台</h2>
+      <p class="lead">五个人一起为新店争取 30 个预约。有人拍视频，有人做表单，还有人帮忙救场。每一份贡献，怎么算？</p>
+      <div class="steps" aria-label="切换演示场景">
+        {steps.map(([name, copy, page], i) => (
+          <button type="button" data-view={page} aria-controls="tx-app" aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="step-no">0{i+1}</span>
+            <span><strong>{name}</strong><small>{copy}</small></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        ))}
+      </div>
+      <div class="actions">
+        <a href="/tongxiang/" target="_blank" rel="noopener">单独打开体验
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+        </a>
+        <span>演示数据 · 刷新即重置</span>
+      </div>
+    </div>
+    <div class="device">
+      <iframe id="tx-app" title="同向协作积分台，可操作的手机演示" src="/tongxiang/" loading="lazy" sandbox="allow-scripts allow-forms allow-downloads"></iframe>
+    </div>
+  </div>
+</section>
+<script>
+  const frame = document.querySelector<HTMLIFrameElement>('#tx-app')!;
+  const choices = document.querySelectorAll<HTMLButtonElement>('#tongxiang [data-view]');
+  const highlight = (page: number) => choices.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.view) === page)));
+  let pending: number | undefined;
+  let ready = false;
+  const select = (page: number) => {
+    // Sandboxed frame has an opaque origin. Only a public view number crosses the boundary.
+    frame.contentWindow?.postMessage({ type: 'tx-select', page }, '*');
+  };
+  window.addEventListener('message', e => {
+    if (e.source !== frame.contentWindow || e.data?.type !== 'tx-view') return;
+    ready = true;
+    if (pending !== undefined) { select(pending); pending = undefined; return; }
+    highlight(e.data.page);
+  });
+  choices.forEach(b => b.addEventListener('click', () => {
+    const page = Number(b.dataset.view);
+    highlight(page);
+    if (!ready) { pending = page; frame.loading = 'eager'; }
+    select(page);
+    if (window.matchMedia('(max-width: 850px)').matches) frame.scrollIntoView({ block: 'center' });
+  }));
+  frame.addEventListener('load', () => { ready = true; if (pending !== undefined) { select(pending); pending = undefined; } });
+</script>
+<style>
+  #tongxiang { scroll-margin-top: 78px; }
+  .showcase { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; padding:64px 4%; position:relative; isolation:isolate; border-block:1px solid var(--color-border); }
+  .showcase::before { content:''; position:absolute; inset:0 -2%; background:radial-gradient(ellipse 40% 68% at 75% 48%,#166bdd44,transparent); z-index:-1; pointer-events:none; }
+  .lead { margin:20px 0 30px; color:#bbbfc7; font-size:16px; line-height:1.9; }
+  .steps { display:grid; gap:6px; }
+  .steps button { text-align:left; cursor:pointer; display:grid; align-items:center; grid-template-columns:auto 1fr auto; gap:15px; padding:18px 16px; border:1px solid transparent; border-radius:16px; transition:background .2s; }
+  .steps button:hover { background:#ffffff08; }
+  .steps button[aria-pressed=true] { border-color:#3686ff52; background:#2679fd14; }
+  .step-no { font-size:13px; color:#999; align-self:start; line-height:24px; }
+  .steps svg { opacity:.45; }
+  .steps button[aria-pressed=true] :is(.step-no,svg) { color:#60a9ff;opacity:1; }
+  strong { font-size:16px; font-weight:600; }
+  small { display:block; font-size:13px; color:#acb2bd; line-height:1.7; margin-top:5px; }
+  .actions,.actions a { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .actions { margin-top:30px; font-size:12px; color:#a6acb4; }
+  .actions a { border-radius:12px; color:white; background:#136ce5; font-size:14px; padding:13px 20px; transition:background .2s; }
+  .actions a:hover { background:#2c80f4; }
+  .device { margin:auto; min-width:0; width:min(100%,394px); padding:8px; border:1px solid #636a78; border-radius:40px; background:linear-gradient(155deg,#414857,#08090e 28%,#191e27 80%,#585c66); box-shadow:0 22px 58px #0007,0 0 0 2px #090b10; }
+  iframe { display:block; border:none; border-radius:31px; width:100%; height:clamp(610px,78svh,756px); background:#f3f5fa; }
+  @media(max-width:850px){
+    .showcase { grid-template-columns:minmax(0,1fr); padding:44px 0;gap:30px; }
+    .intro { max-width:510px; margin:auto; }
+    .showcase::before { background:radial-gradient(ellipse 70% 46% at 50% 75%,#166bdd38,transparent); }
+    .lead { margin:14px 0 19px; font-size:15px; }
+    .steps { display:flex; gap:6px; }
+    .steps button { display:block; padding:10px 4px; flex:1; text-align:center; border-radius:11px; background:#ffffff08; }
+    .steps strong { font-size:clamp(11px,3vw,14px); }
+    .steps :is(svg,.step-no,small) { display:none; }
+    .actions { margin-top:17px; }
+    .device { padding:5px; border-radius:32px; }
+    iframe { border-radius:26px; height:clamp(520px,75svh,720px); }
+  }
+  @media(max-width:360px){.device{width:calc(100% + 24px);margin-inline:-12px}}
+</style>
 </Base>
